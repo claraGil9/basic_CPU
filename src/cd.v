@@ -2,8 +2,8 @@ module cd(input wire clk, reset, s_inc, s_inm, we3, wez, input wire [2:0] op_alu
     //Data path for a single instruction per cycle execution
     wire [15:0] instruction;
     wire [9:0] pc_dir, adder_out, pc_mux_out;
-    wire [9:0] in_sum_10b = 10'0000000001;
-    wire [7:0] rd1, rd2. wd3, y;
+    wire [9:0] in_sum_10b = 10'b0000000001;
+    wire [7:0] rd1, rd2, wd3, y;
     wire zalu;
 
     regfile gpr(clk, we3, instruction[11:8], instruction[7:4], instruction[3:0], wd3, rd1, rd2);

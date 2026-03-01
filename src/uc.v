@@ -23,20 +23,14 @@ always @(*) begin
             op_alu = 3'b000;
         end
         6'b1110??:  begin // Salto condicional si z
-            if (z == 1'b1)
-                s_inc = 1'b0;
-            else
-                s_inc = 1'b1;
+            s_inc = ~z;
             s_inm = 1'b0;
             we3 = 1'b0;
             wez = 1'b0;
             op_alu = 3'b000;
         end
         6'b1111??:  begin // Salto condicional si no z
-            if (z == 1'b0)
-                s_inc = 1'b0;
-            else
-                s_inc = 1'b1;
+            s_inc = z;
             s_inm = 1'b0;
             we3 = 1'b0;
             wez = 1'b0;
